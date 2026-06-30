@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARR Comparison Report - enterprise_term_software</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --text: #0b1b2b;
+      --muted: #5b6b7b;
+      --ok-bg: #eaf7ef;
+      --bad-bg: #ffe9e9;
+      --bad-text: #8f1111;
+      --border: #d7dee7;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #edf2f7 0%, #f8fafc 100%);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1400px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .badge.bad {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+      border-color: #f4c1c1;
+    }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+      margin-bottom: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 980px;
+      font-size: 13px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f0f4f8;
+      z-index: 1;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tr.match {
+      background: #fff;
+    }
+    tr.mismatch {
+      background: var(--bad-bg);
+      color: #541515;
+      font-weight: 600;
+    }
+    .section-title {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    .matrix-table {
+      min-width: 1100px;
+    }
+    .matrix-table .metric-name {
+      font-weight: 700;
+      background: #f7f9fb;
+      vertical-align: middle;
+    }
+    .matrix-table .source-label {
+      color: var(--muted);
+      font-weight: 600;
+      background: #fbfcfe;
+    }
+    .matrix-table tr.metric-band td {
+      border-top: 2px solid #ccd6e1;
+    }
+    .cell-mismatch {
+      background: #ffd9d9;
+      color: #7a0f0f;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .wrap {
+        margin: 12px auto;
+      }
+      th, td {
+        padding: 7px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h2>ARR Tableau vs Excel Comparison</h2>
+      <div class="meta">Scenario: enterprise_term_software | Generated: 2026-05-13T06:51:39.059024+00:00</div>
+      <div class="badges">
+        <div class="badge">Total Rows: 6</div>
+        <div class="badge">Matches: 2</div>
+        <div class="badge bad">Mismatches: 4</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Period</th>
+            <th>Filters</th>
+            <th>ARR (Tableau)</th>
+            <th>ARR (Excel)</th>
+            <th>Status</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="match">
+              <td>BoP ARR</td>
+              <td>Q1-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num">100.00</td>
+              <td class="num">100.00</td>
+              <td>match</td>
+              <td>within_tolerance</td>
+            </tr><tr class="mismatch">
+              <td>BoP ARR</td>
+              <td>Q2-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num">121.50</td>
+              <td class="num"></td>
+              <td>mismatch</td>
+              <td>missing_on_one_side</td>
+            </tr><tr class="mismatch">
+              <td>Downsell</td>
+              <td>Q1-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num">-2.10</td>
+              <td class="num">-3.50</td>
+              <td>mismatch</td>
+              <td>value_difference</td>
+            </tr><tr class="mismatch">
+              <td>EoP ARR</td>
+              <td>Q1-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num">121.50</td>
+              <td class="num">120.00</td>
+              <td>mismatch</td>
+              <td>value_difference</td>
+            </tr><tr class="mismatch">
+              <td>New Logo</td>
+              <td>Q1-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num"></td>
+              <td class="num">5.00</td>
+              <td>mismatch</td>
+              <td>missing_on_one_side</td>
+            </tr><tr class="match">
+              <td>Upsell</td>
+              <td>Q1-24A</td>
+              <td>fpc=Term Software|sales_designation_new=Enterprise</td>
+              <td class="num">11.25</td>
+              <td class="num">11.25</td>
+              <td>match</td>
+              <td>within_tolerance</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-title">ARR Schedule View (Side-by-Side)</h3>
+    <div class="table-wrap">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Source</th>
+            <th>Q1-24A</th><th>Q2-24A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="metric-band">
+              <td class="metric-name" rowspan="3">BoP ARR</td>
+              <td class="source-label">Tableau ARR</td>
+              <td class="num ">100.00</td><td class="num cell-mismatch">121.50</td>
+            </tr>
+            <tr>
+              <td class="source-label">Excel ARR</td>
+              <td class="num ">100.00</td><td class="num cell-mismatch">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Delta (T-E)</td>
+              <td class="num ">0.00</td><td class="num cell-mismatch">-</td>
+            </tr><tr class="metric-band">
+              <td class="metric-name" rowspan="3">Downsell</td>
+              <td class="source-label">Tableau ARR</td>
+              <td class="num cell-mismatch">-2.10</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Excel ARR</td>
+              <td class="num cell-mismatch">-3.50</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Delta (T-E)</td>
+              <td class="num cell-mismatch">1.40</td><td class="num">-</td>
+            </tr><tr class="metric-band">
+              <td class="metric-name" rowspan="3">EoP ARR</td>
+              <td class="source-label">Tableau ARR</td>
+              <td class="num cell-mismatch">121.50</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Excel ARR</td>
+              <td class="num cell-mismatch">120.00</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Delta (T-E)</td>
+              <td class="num cell-mismatch">1.50</td><td class="num">-</td>
+            </tr><tr class="metric-band">
+              <td class="metric-name" rowspan="3">New Logo</td>
+              <td class="source-label">Tableau ARR</td>
+              <td class="num cell-mismatch">-</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Excel ARR</td>
+              <td class="num cell-mismatch">5.00</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Delta (T-E)</td>
+              <td class="num cell-mismatch">-</td><td class="num">-</td>
+            </tr><tr class="metric-band">
+              <td class="metric-name" rowspan="3">Upsell</td>
+              <td class="source-label">Tableau ARR</td>
+              <td class="num ">11.25</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Excel ARR</td>
+              <td class="num ">11.25</td><td class="num">-</td>
+            </tr>
+            <tr>
+              <td class="source-label">Delta (T-E)</td>
+              <td class="num ">0.00</td><td class="num">-</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
