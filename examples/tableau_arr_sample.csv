@@ -1,0 +1,6 @@
+metric_name,period,filters,value,sheet_name,section_id,metric_group
+BoP ARR,Q1-24A,sales_designation_new=Enterprise|fpc=Term Software,100.00,Enterprise,Enterprise:E10:1,ARR
+EoP ARR,Q1-24A,sales_designation_new=Enterprise|fpc=Term Software,121.50,Enterprise,Enterprise:E10:1,ARR
+Upsell,Q1-24A,sales_designation_new=Enterprise|fpc=Term Software,11.25,Enterprise,Enterprise:E10:1,ARR
+Downsell,Q1-24A,sales_designation_new=Enterprise|fpc=Term Software,-2.10,Enterprise,Enterprise:E10:1,ARR
+BoP ARR,Q2-24A,sales_designation_new=Enterprise|fpc=Term Software,121.50,Enterprise,Enterprise:E10:1,ARR

@@ -1,0 +1,131 @@
+tableau:
+  dashboard_url: "https://prod-useast-b.online.tableau.com/#/site/infoblox/views/SaaSARRMetrics/1_1ARRSchedulesinc_LateRenewals?:iid=1"
+  selectors_profile: "default"
+  extraction_preference:
+    - "download_crosstab"
+    - "tableau_api"
+    - "ui_table"
+  timeout_ms: 90000
+
+excel:
+  workbook_relative_path: "example_excel/LRP ARR Schedule Automation_Aleph (Formula Setup) (Prod) 2.xlsx"
+  sheet_name_allowlist:
+    - "Consolidated"
+    - "Enterprise"
+    - "Commercial (Rep)"
+    - "Commercial (No Rep)"
+    - "USPS"
+    - "SP"
+  anchor:
+    keywords:
+      - "Filter Criteria"
+    criteria_scan_rows: 22
+    table_search_rows: 90
+    max_consecutive_blank_rows: 3
+    min_period_columns: 2
+
+  # Step 1 resolver: high-level Tableau filters -> Excel sheet
+  sheet_routing_rules:
+    - name: "route_consolidated"
+      priority: 1
+      target_sheet: "Consolidated"
+      when:
+        sales_designation_new: ["Consolidated"]
+    - name: "route_enterprise"
+      priority: 2
+      target_sheet: "Enterprise"
+      when:
+        sales_designation_new: ["Enterprise"]
+    - name: "route_sp"
+      priority: 3
+      target_sheet: "SP"
+      when:
+        sales_designation_new: ["SP", "Service Provider"]
+    - name: "route_commercial_rep"
+      priority: 4
+      target_sheet: "Commercial (Rep)"
+      when:
+        sales_designation_new: ["Commercial (Rep)"]
+    - name: "route_commercial_no_rep"
+      priority: 5
+      target_sheet: "Commercial (No Rep)"
+      when:
+        sales_designation_new: ["Commercial (No Rep)"]
+    - name: "route_usps"
+      priority: 6
+      target_sheet: "USPS"
+      when:
+        sales_designation_new: ["USPS"]
+
+  # Step 2 resolver: in-sheet section metadata matching
+  section_matching:
+    required_dimensions:
+      - "fpc"
+    optional_dimensions:
+      - "product_group"
+      - "product_family"
+      - "arr_type"
+      - "reporting_period"
+      - "end_customer"
+      - "geo"
+      - "region"
+      - "industry"
+    synonyms:
+      fpc:
+        all:
+          - "all fpc"
+          - "all"
+        term software:
+          - "term"
+          - "term sw"
+        saas:
+          - "software as a service"
+        subscription feed:
+          - "subscription"
+        maintenance:
+          - "maint"
+
+tolerance:
+  absolute: 0.01
+  relative: 0.0001
+  null_equals_zero: true
+
+normalization:
+  casefold_labels: true
+  trim_whitespace: true
+  collapse_internal_whitespace: true
+  label_aliases:
+    "bop arr": "beginning of period arr"
+    "eop arr": "end of period arr"
+
+report:
+  output_dir: "reports"
+  write_csv: true
+  write_markdown: true
+
+scenarios:
+  - name: "consolidated_validation"
+    filters:
+      sales_designation_new: "Consolidated"
+      fpc: "All"
+      reporting_period: "Latest"
+
+  - name: "enterprise_all_fpc"
+    filters:
+      sales_designation_new: "Enterprise"
+      fpc: "All"
+
+  - name: "enterprise_term_software"
+    filters:
+      sales_designation_new: "Enterprise"
+      fpc: "Term Software"
+
+  - name: "enterprise_saas"
+    filters:
+      sales_designation_new: "Enterprise"
+      fpc: "SaaS"
+
+  - name: "sp_all_fpc"
+    filters:
+      sales_designation_new: "SP"
+      fpc: "All"
